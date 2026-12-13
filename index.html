@@ -1,29 +1,948 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0d6efd">
-  <meta name="description" content="Aplikasi Absensi Kerja">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Absensi Kerja</title>
+  <base target="_top">
+  <!-- Required meta tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>l@s</title>
+  
+  <!-- STYLE CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+  
   <style>
-    html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#f8f9fa}
-    .loading{min-height:100%;display:flex;align-items:center;justify-content:center;color:#0d6efd}
+  @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500&display=swap');
+  
+  :root{--radius: 1rem;}
+  
+  body{
+    font-family: 'Ubuntu', sans-serif !important;
+    font-weight:500;
+    
+  }
+  .container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  @media(min-width: 768px){
+    .container{
+      max-width: 420px;
+    }
+  }
+  .bg-0{
+    border: none !important;
+    background: transparent !important;
+  }
+  .small{font-size:.75rem}
+  .tiny{font-size:.45rem}
+  .hidden{display: none}
+  .pointer{cursor: pointer}
+  .vertical{writing-mode: vertical-rl}
+  .t-shadow{text-shadow: 0 7px 9px #000}
+  
+  label{
+    font-size: .75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  .form-select,
+  .form-control{
+    min-height: calc(1.5em + .5rem + 2px);
+    padding: .25rem .5rem;
+    font-size: 1rem;
+    border-radius: .25rem;
+    border: 1px solid #000;
+  }
+
+  .form-floating {
+    position: relative;
+    margin-bottom: .55rem;
+  }
+  
+  .form-floating > .form-control,
+  .form-floating > .form-select {
+    height: 54px;
+    min-height: 54px;
+    padding: 1.5rem .75rem .35rem;
+    border: 1px solid #ced4da;
+    border-radius: 12px;
+    background-color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: all .25s ease;
+  }
+  
+  .form-floating > label {
+    padding: 1rem .75rem;
+    font-size: 13px;
+    color: #888;
+    transition: all .2s ease;
+  }
+  
+  .form-floating > .form-control:focus,
+  .form-floating > .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 2px rgba(13,110,253,.1);
+    background-color: #fff;
+  }
+  
+  .form-floating > .form-control:focus ~ label,
+  .form-floating > .form-control:not(:placeholder-shown) ~ label,
+  .form-floating > .form-select ~ label {
+    color: #0d6efd;
+    font-weight: 600;
+    opacity: 1;
+  }
+  
+  .form-floating > .form-control::placeholder {
+    color: transparent;
+  }
+  
+  .form-floating > .form-control:disabled {
+    background-color: #f1f3f5;
+    opacity: .7;
+  }
+  
+  .form-floating > .form-control.is-invalid {
+    border-color: #dc3545;
+  }
+  
+  .form-floating > .form-control.is-valid {
+    border-color: #198754;
+  }
+
+  input[type=number]{
+    text-align: center;
+    font-size: 1rem !important;
+  }
+  input[type=text]{
+    text-align: left;
+    font-size: 1rem !important;
+  }
+  .btn {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    border-radius: .25rem;
+    text-transform: capitalize;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+  }
+  
+  table th,
+  table td {
+    font-size:.75rem;
+    text-align: center;
+    vertical-align: middle;
+    padding:.15rem .25rem;
+    white-space: nowrap;
+  }
+  .thead{
+    color: #000;
+    font-weight: bold;
+    td{
+      padding: .55rem .25rem;
+      border-top: .55px solid#ccc;
+      border-bottom: .55px solid#ccc;
+    }
+  }
+  .tbody{
+    td{
+      border-bottom: .5px solid#ccc;
+    }
+  }
+  .tbody:hover{
+    color: #0d6efd;
+    font-weight: bold;
+    text-shadow: 0 7px 9px #0d6efd;
+  }
+  .tfoot{
+    color: #000;
+    font-weight: bold;
+    td{
+      padding: .75rem .55rem;
+    }
+  }
+  .swal2-popup{
+    padding: 1.5rem ;
+    border-radius: 1rem; 
+  }
+  .swal2-title{
+    color: #212529;
+    font-weight: 330;
+    font-size: 1.25rem; 
+  }
+  .swal2-confirm{ 
+    color: #f8f9fa; 
+    background: #198754;
+    border-radius: 25px;  
+    padding: .5rem 1.25rem;  
+  }
+  .swal2-cancel{ 
+    color: #212529; 
+    background: #a3cfbb; 
+    border-radius: 25px; 
+    padding: .5rem 1.25rem; 
+  }
+  .swal2-icon{
+    margin-top: .5rem;
+    background: transparent;
+  }
+  .img-fluid{
+    width:100%;
+    padding: 1rem .25rem;
+    margin-bottom:1rem;
+    border-radius: .25rem;
+  }
+  .header-title{
+    color: #0d6efd;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    display: flex;
+    justify-content:space-between;
+    border-bottom: 1px solid#000;
+  }
+  .header-title h5{
+    font-weight: 700;
+    padding-top: 1.5rem;
+  }
+  .header-title p{
+    font-size: .55rem;
+    font-weight: 700;
+    padding-bottom: 1.5rem;
+  }
   </style>
 </head>
 <body>
-  <main class="loading" id="status">Membuka Absensi Kerja…</main>
-  <script>
-    const APP_URL = "https://script.google.com/macros/s/AKfycbzcQA85JyPIdCak6gk5CH3siQp4jfSrX50jvgjKZRxU9fUyxEH0jirgTFna6dr06B7O/exec";
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+<div id="capture" class="container">
+  
+  <!-- Header -->
+  <header class="mb-auto pb-2">
+    <div class="header-title">
+      <h5>Absensi Kerja</h5>
+      <p class="small"></p>
+    </div>
+    
+    <div class="table-responsive mb-3 px-2">
+      <div class="d-flex justify-content-around gap-3 my-1">
+        <select id="sheet" class="form-select small bg-0"></select>
+        <button id="exit" type="button" class="btn fw-bolder" onclick="myForm(true)">&#9776;</button>
+      </div>
+      
+      <table id="tableOne">
+      </table>
+      <table id="tableTwo">
+      </table>
+  
+    </div>
+  </header>
+  
+  <footer class="mt-auto mb-5">
+    <h5 class="tiny fw-light text-center t-shadow mt-3">Dibuat oleh L@sPraba - Phone : 0856-0204-8000</h5>
+  </footer>
+  
+</div>
+
+<!---modal--->
+<div id="myForm" class="modal fade px-3" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="form-floating w-75">
+          <input type="hidden" id="row">
+          <input type="text" id="prd" class="form-control" placeholder="">
+          <label for="prd">Periode</label>
+        </div>
+        <button class="btn-close text-bg-light"  onclick="myForm()"></button>
+        
+      </div>
+      <div class="modal-body">
+      
+        <div class="form-floating w-75">
+          <input type="text" id="dte" class="form-control" placeholder="">
+          <label for="dte">Tanggal</label>
+        </div>
+        
+        <div class="form-check form-switch my-2">
+          <input class="form-check-input" type="checkbox" id="wrk">
+          <label class="form-check-label">Bekerja</label>
+        </div>
+        
+        <div class="d-flex justify-content-around gap-1 mb-2">
+          <div class="form-floating w-50">
+            <select id="ovr" class="form-select" placeholder=""></select>
+            <label for="ovr">Overtime</label>
+          </div>
+          <div class="form-floating w-50">
+            <input type="number" id="pay" class="form-control" placeholder="" value="0">
+            <label for="pay">Uang Masuk</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center gap-3">
+        <button type="button" class="btn btn-primary rounded" onclick="makePicture()" >Print</button>
+        <button id="del" type="button" class="btn btn-danger hidden rounded" oncli>Remove</button>
+        <button type="button" id="add" class="btn btn-success rounded" >Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="myPicture" class="modal fade px-3" tabindex="-1" >
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <img id="picture" class="img-fluid my-3">
+        <span onclick="sharePicture()" class="badge bg-info fill-rounded px-2">
+          <i class="bi bi-share me-2"></i>
+          Share
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+// UTILITAS
+const $ = e => document.querySelector(/^[.#\[\s>:]/.test(e) ? e : `#${e}`);
+const $$ = e => document.querySelectorAll(e);
+const val = (e, v) => v === undefined ? $(e)?.value : ($(e).value = v ?? '');
+const cek = (e, v) => $(e).checked = v ?? $(e).checked;
+const html = (e, v) => v === undefined ? $(e)?.innerHTML : ($(e).innerHTML = v ?? '');
+const Tx = (e = '') => String(e).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+const Nm = n => Number(n);
+const Rp = n => Nm(n).toLocaleString('id-ID');
+const Tm =()=> new Date().toLocaleDateString('id-ID', {
+  weekday: 'long',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric'
+});
+
+// SWEETALERT
+const ok = msg => Swal.fire({ icon: 'success', title: msg, timer: 2000, showConfirmButton: false });
+const er = msg => Swal.fire({ icon: 'warning', title: msg,
+  showConfirmButton: false });
+const confirmDel = msg => Swal.fire({ icon: 'question', title: msg ||'Yakin mau hapus', showCancelButton: true, confirmButtonText: 'Ya', cancelButtonText: 'Batal'});
+const loading = (on = true) => {
+  if (!on) {
+    Swal.close();
+    return;
+  }
+  Swal.fire({
+    title: 'Loading...',
+    didOpen: () => Swal.showLoading(),
+    showConfirmButton: false,
+    allowOutsideClick: false,
+    allowEscapeKey: false
+  });
+};
+
+// helper list
+const list = e => {
+  const i = e.appendChild(document.createElement('li'));
+  return {
+    tx(t) {
+      i.innerHTML = t ?? '';
+      return this;
+    },
+    cl(c) {
+      i.className = c ?? '';
+      return this;
+    },
+    fc(f) {
+      i.onclick = typeof f === 'function' ? f : null;
+      return this;
+    },
+    end: i
+  };
+};
+
+// helper option
+const opt = e => {
+  const i = e.appendChild(document.createElement('option'));
+  return {
+    vl(v){
+      i.value = v ?? '';
+      return this;
+    },
+    tx(t){
+      i.textContent = t ?? '';
+      return this;
+    },
+    sl(s){
+      i.selected = s ?? false;
+      return this;
+    },
+    end: i
+  };
+};
+
+// helper table
+const tr = e => {
+  const i = $(e).insertRow();
+  return {
+    c(c){
+      i.className = c ?? '';
+      return this;
+    },
+    end : i
+  };
+};
+const td = e => {
+  const i = e.insertCell();
+  return {
+    v(v){
+      i.innerHTML = v ?? '';
+      return this;
+    },
+    c(c){
+      i.className = c ?? '';
+      return this;
+    },
+    f(f){
+      i.onclick = f ?? '';
+      return this;
+    },
+    cs(cs){
+      i.colSpan = cs ?? 1;
+      return this;
+    },
+    rs(rs){
+      i.rowSpan = rs ?? 1;
+      return this;
+    },
+    end: i
+  };
+};
+
+
+// MODAL FORM
+const modal =id=> bootstrap.Modal.getOrCreateInstance($(id));
+
+const myForm = (on = false) => {
+  if (!on) {
+    modal('#myForm').hide();
+    const input = $('#myForm').querySelectorAll('input, select');
+    for(const i of input){
+      i.disabled = false;
+      if (i.type === 'checkbox' || i.type === 'radio') {
+        i.checked = false;
+      } else {
+        i.value = '';
+      }
+    };
+  
+    $('#del')
+    .classList.add('hidden');
+    edit = null;
+    return;
+  }
+  
+  if (edit !== null) {
+    val('#row', edit.row);
+    val('#prd', isSheet);
+    val('#dte', edit.dte);
+    cek('#wrk', edit.wrk);
+    val('#ovr', Nm(edit.ovr));
+    val('#pay', Nm(edit.pay));
+
+    $('#del')
+    .classList.remove('hidden');
+    
+  } else {
+    val('#dte',Tm());
+    val('#prd', isSheet);
+  };
+  
+  modal('#myForm').show();
+};
+
+
+// Google App Script
+let edit = null;
+let isSheet   = '';
+let endSheet  = '';
+let nameSheet = '';
+let dataSheet = [];
+
+
+const url = 'https://script.google.com/macros/s/AKfycbzcQA85JyPIdCak6gk5CH3siQp4jfSrX50jvgjKZRxU9fUyxEH0jirgTFna6dr06B7O/exec';
+
+const apiGet = p =>
+  fetch(url + '?' + new URLSearchParams(p))
+    .then(r => r.json());
+
+const apiPost = p =>
+  fetch(url, {
+    method: 'POST',
+    body: new URLSearchParams(p)
+  }).then(r => r.json());
+
+
+async function loadSheet() {
+  try {
+    loading(true);
+    
+    const res = await fetch(url + '?' + new URLSearchParams({action:'getSht'})).then(r => r.json());
+    
+    if (!res?.status) {
+      throw new Error(res?.message || 'Failed');
     }
-    // Top-level navigation avoids iframe restrictions on Google Apps Script.
-    window.location.replace(APP_URL);
-  </script>
+
+    nameSheet = Array.isArray(res.data)
+      ? res.data
+      : [];
+    
+    endSheet = nameSheet.at(-1);
+    
+    if (!nameSheet.length) {
+      throw new Error('Sheet tidak ditemukan');
+    }
+    
+    isSheet = nameSheet.includes(isSheet)
+      ? isSheet
+      : endSheet;
+    
+    const sht = $('#sheet');
+    sht.replaceChildren();
+    
+    for (const e of nameSheet) {
+      opt(sht)
+        .vl(e)
+        .tx(e)
+        .sl(isSheet ? true : false)
+        .end;
+    };
+    opt(sht)
+      .vl('del')
+      .tx('Hapus '+isSheet)
+      .end;
+    
+    sht.value = isSheet;
+    await loadData()
+    
+  } catch (e) {
+    loading(false);
+    console.error(e);
+    er(e.message || 'Gagal load data');
+  }
+}
+
+async function loadData() {
+  try {
+    const res = await apiGet({
+      action: 'getRow',
+      sheet: isSheet
+    });
+
+    if (!res?.status) {
+      throw new Error(res?.message || 'Failed');
+    }
+
+    dataSheet = Array.isArray(res.data) ? res.data : [];
+
+    const a = '#tableOne';
+    const b = '#tableTwo';
+
+    for (const el of [a, b]) {
+      $(el).replaceChildren();
+    }
+    
+    // table
+    let income = [];
+    
+    const hidden = dataSheet.some(e => Nm(e.ovr) > 0)
+    ? ''
+    : 'hidden';
+    
+    if(dataSheet.length > 0){
+      const th = tr(a)
+        .c('thead')
+        .end;
+        td(th)
+          .v('Hari & Tanggal')
+          .c('text-start')
+          .cs(2)
+          .end;
+        td(th)
+          .v('Kerja')
+          .end;
+        td(th)
+          .v('lembur')
+          .c(hidden)
+          .end;
+      
+      for (const [i, e] of dataSheet.entries()) {
+        if(Nm(e.pay) <= 0){
+          const tb = tr(a)
+            .c('tbody')
+            .end;
+            td(tb)
+              .v(i + 1)
+              .f(()=>editData(e.row))
+              .end;
+            td(tb)
+              .v(Tx(e.dte))
+              .c('text-start')
+              .end;
+            td(tb)
+              .v(e.wrk === true ? '✔' : '-')
+              .end;
+            td(tb)
+              .v(e.ovr > 0 ? e.ovr : '-')
+              .c(hidden)
+              .end;
+        }else{
+          income.push({ ...e, index:i});
+        }
+      };
+      
+      const tb = tr(a)
+        .c('tfoot')
+        .end;
+        td(tb)
+          .v(dataSheet.filter(a=>a.wrk).length+' hari')
+          .c('text-end')
+          .cs(3)
+          .end;
+        td(tb)
+          .v(dataSheet.reduce((a, b) => a + (Nm(b.ovr) || 0), 0) + ' jam')
+          .c(hidden)
+          .end;
+    } else {
+      const th = tr(a)
+        .c('thead')
+        .end;
+        td(th)
+          .v('Hari & Tanggal')
+          .c('text-center fs-2')
+          .end;
+    }
+    
+    if(income.length > 0){
+      const th = tr(b).end;
+        td(th)
+          .v('Uang Masuk')
+          .c('text-start fw-bolder')
+          .cs(3)
+          .end;
+        
+      for (const [i, e] of income.entries()) {
+        const tb = tr(b)
+          .c('tbody')
+          .end;
+          td(tb)
+            .v(i+1)
+            .f(()=>editData(e.row))
+            .end;
+          td(tb)
+            .v(Tx(e.dte))
+            .c('text-start')
+            .end;
+          td(tb)
+            .v(Rp(e.pay))
+            .c('text-end pe-3')
+            .end;
+      };
+      const tb = tr(b)
+        .c('tfoot')
+        .end;
+        td(tb)
+          .v(Rp(dataSheet.reduce((a, b) => a + Nm(b.pay), 0)))
+          .c('text-end pt-2 pe-3')
+          .cs(3)
+          .end;
+    };
+      
+    loading(false);
+
+  } catch (e) {
+    loading(false);
+    console.error(e);
+    er(e.message || 'Gagal load data');
+  }
+}
+
+
+async function saveData() {
+  try {
+    const sheet = val('#prd').trim();
+    
+    const obj = {
+      action: edit !== null
+          ? 'setRow'
+          : 'addRow',
+      sheet,
+      row: val('#row'),
+      dte: val('#dte') || Tm(),
+      wrk: cek('#wrk'),
+      ovr: Nm(val('#ovr')) || 0,
+      pay: Nm(val('#pay')) || 0
+    };
+    
+    myForm(false);
+    
+    const res = await apiPost(obj);
+
+    if (!res?.status) {
+      throw new Error(res?.message || 'Gagal menyimpan data');
+    }
+    isSheet = sheet;
+    await loadSheet();
+    
+
+    ok('Data berhasil disimpan');
+
+  } catch (e) {
+    console.error(e);
+    er(e.message || 'Error menyimpan data');
+  }
+}
+async function editData(row) {
+  try {
+    if (!row) return;
+
+    edit = dataSheet.find(x => Nm(x.row) === Nm(row));
+
+    if (!edit) return;
+    
+    myForm(true);
+
+  } catch (e) {
+    console.error(e);
+    er(e.message || 'Error edit data');
+  }
+}
+
+async function removeData() {
+  try {
+    if (edit === null) return er('Data belum dipilih');
+
+    const ask = await confirmDel('Yakin ingin menghapus data ini?');
+
+    if (!ask.isConfirmed) return;
+
+    const res = await apiPost({
+      action: 'delRow',
+      sheet: isSheet,
+      row: edit.row
+    });
+
+    if (!res?.status) {
+      throw new Error(res?.message || 'Gagal menghapus data');
+    }
+    
+    myForm(false);
+    await loadSheet();
+
+    ok('Data berhasil dihapus');
+
+  } catch (e) {
+    console.error(e);
+    er(e.message || 'Gagal menghapus data');
+  }
+}
+
+const myPicture = (on=false) => {
+  const modal = bootstrap.Modal.getOrCreateInstance($('#myPicture'));
+  if(!on){
+    localStorage.removeItem('image');
+    modal.hide();
+    return;
+  }
+  modal.show();
+};
+
+async function makePicture(){
+  loading(false);
+  try{
+    loading(true);
+    myForm(false);
+    $('#exit').classList.toggle('hidden');
+    const capture = $('#capture');
+    const canvas = await html2canvas(capture,{ scale:2, useCORS:true });
+    const picture = canvas.toDataURL('image/png');
+    localStorage.setItem('image', JSON.stringify(picture) );
+    $('#exit').classList.toggle('hidden');
+    await showsPicture();
+    loading(false);
+    ok('Success');
+  }catch(e){
+    loading(false);
+    console.error(e);
+    er(e.message || 'Gagal menghapus data');
+  }
+};
+
+async function showsPicture(){
+  try{
+    const picture = $('#picture');
+    const storage = JSON.parse(
+      localStorage.getItem('image')
+    ) || [];
+    
+    picture.src = storage;
+    picture.onclick =async()=> {
+      localStorage.removeItem('image');
+      picture.src = '';
+      myPicture(false);
+    };
+    myPicture(true);
+  }catch(e){
+    console.error(e);
+    er(e.message || 'Gagal menampilkan data');
+  }
+};
+
+async function sharePicture(){
+  try {
+    loading(true);
+    const picture = JSON.parse(
+      localStorage.getItem('image')
+    );
+
+    if (!picture) {
+      throw new Error('Gambar tidak ditemukan.');
+    }
+
+    const blob = await fetch(picture).then(res => res.blob());
+
+    const ext = blob.type.split('/')[1] || 'png';
+
+    const file = new File(
+      [blob],
+      `Gambar-${Date.now()}.${ext}`,
+      { type: blob.type }
+    );
+
+    loading(false);
+
+    if (
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      await navigator.share({
+        title: 'Gambar',
+        files: [file]
+      });
+
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+
+      a.href = url;
+      a.download = file.name;
+      a.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+  } catch (e) {
+    if (e.name !== 'AbortError') {
+      console.error(e);
+      er(e.message || 'Gagal membagikan gambar.');
+    }
+  } finally {
+    loading(false);
+  }
+};
+
+
+// INIT
+document.addEventListener(
+'DOMContentLoaded',async () => {
+  try {
+    html('.small',Tm());
+    await loadSheet();
+    
+    $('#sheet').addEventListener('change', async e => {
+      const process =async()=> {
+        for(const t of $$('table'))t.replaceChildren();
+        await loadSheet();
+      };
+      if(e.target.value === 'del'){
+        e.target.value = isSheet;
+        
+        const ask = await confirmDel('Yakin ingin menghapus periode ini?');
+  
+        if (!ask.isConfirmed) return;
+      
+        const res = await apiPost({action: 'delSht',sheet: isSheet});
+      
+        if (!res?.status) throw new Error(res?.message || 'Gagal menghapus data');
+          
+        ok('Periode berhasil dihapus');
+        process();
+        return;
+      }
+      isSheet = e.target.value;
+      process();
+    });
+    
+    $('#add').addEventListener('click',saveData);
+    
+    $('#del').addEventListener('click',removeData);
+    
+    
+    $('#dte').addEventListener('focus', e => {
+      e.target.type = 'date';
+    });
+    
+    $('#dte').addEventListener('change', e => {
+      const el = e.target;
+      if (!el.value) return;
+    
+      const date = new Date(el.value + 'T00:00:00');
+    
+      const format = date.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    
+      el.type = 'text';
+      el.value = format;
+    });
+    
+    $('#dte').addEventListener('blur', e => {
+      if (!e.target.value) return;
+    });
+
+    
+    $('#ovr').replaceChildren();
+    for (const i of ['0', '1', '2', '3', '4', '5'])
+    opt($('#ovr'))
+      .vl(i)
+      .tx(i + ' jam')
+      .end;
+      
+    for (const m of $$('.modal'))
+    m.addEventListener('click',e => {
+      if (e.target === m)
+      myForm(false);
+    });
+  } catch (e) {
+    console.log(e);
+    er(
+      e.message || 'Error'
+    );
+  }
+});
+
+</script>
 </body>
 </html>
